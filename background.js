@@ -1,2 +1,0 @@
-// background placeholder
-export {};

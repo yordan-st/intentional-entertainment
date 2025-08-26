@@ -1,0 +1,16 @@
+{
+  "name": "intentional-entertainment",
+  "version": "0.1.0",
+  "description": "Hard-block during work, intentional time-boxed entertainment.",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "zip": "npm run build && zip -r intentional-entertainment.zip dist/ *.html *.css manifest.json README.md"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "esbuild": "^0.19.12",
+    "typescript": "^5.3.3"
+  }
+}

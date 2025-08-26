@@ -7,10 +7,9 @@
     "storage",
     "alarms",
     "declarativeNetRequest",
-    "declarativeNetRequestWithHostAccess",
-    "tabs",
-    "scripting"
+    "tabs"
   ],
+  "incognito": "spanning",
   "host_permissions": [
     "*://*.youtube.com/*",
     "*://*.twitter.com/*",
@@ -21,9 +20,14 @@
     "*://*.nytimes.com/*"
   ],
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "service_worker": "dist/background.js"
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "action": {
     "default_title": "Intentional Entertainment",
     "default_popup": "popup.html"
@@ -31,19 +35,9 @@
   "options_page": "options.html",
   "content_scripts": [
     {
-      "matches": [
-        "*://*.youtube.com/*",
-        "*://*.twitter.com/*",
-        "*://*.x.com/*",
-        "*://*.instagram.com/*",
-        "*://*.reddit.com/*"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "css": [
-        "overlay.css"
-      ],
+      "matches": ["*://*.youtube.com/*", "*://*.twitter.com/*", "*://*.x.com/*", "*://*.instagram.com/*", "*://*.reddit.com/*"],
+      "js": ["dist/content.js"],
+      "css": ["overlay.css"],
       "run_at": "document_start"
     }
   ]

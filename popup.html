@@ -1,1 +1,131 @@
-<!doctype html><html><body>Popup</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intentional Entertainment</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 Intentional Entertainment</h1>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+      <div class="loading-spinner"></div>
+      <span>Loading...</span>
+    </div>
+    
+    <div id="content" class="content" style="display: none;">
+      <!-- Weekly Budget Status -->
+      <div class="status-section">
+        <h2><span class="section-icon">📊</span>Weekly Budget</h2>
+        <div class="budget-display">
+          <div class="budget-item">
+            <span class="budget-label">Used:</span>
+            <span id="weeklyUsed" class="budget-value">0m</span>
+          </div>
+          <div class="budget-item">
+            <span class="budget-label">Remaining:</span>
+            <span id="weeklyRemaining" class="budget-value healthy">420m</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Active Session Display -->
+      <div id="activeSession" class="section" style="display: none;">
+        <h2><span class="section-icon">⏱️</span>Active Session</h2>
+        <div class="session-info">
+          <div class="session-site" id="sessionSite">youtube.com</div>
+          <div class="session-time" id="sessionTime">15 minutes planned</div>
+        </div>
+        <div class="button-group">
+          <button id="extendBtn" class="btn-success">
+            <span class="btn-icon">⏰</span>
+            Extend (+5m)
+          </button>
+          <button id="endSessionBtn" class="btn-secondary">
+            <span class="btn-icon">⏹️</span>
+            End Session
+          </button>
+        </div>
+      </div>
+      
+      <!-- Focus Mode Display -->
+      <div id="focusMode" class="section" style="display: none;">
+        <h2><span class="section-icon">🎯</span>Focus Mode Active</h2>
+        <div class="focus-info">
+          <div class="focus-time" id="focusTime">45 minutes remaining</div>
+        </div>
+        <div class="help-text">You're in the zone! All entertainment sites are blocked until focus time ends.</div>
+      </div>
+      
+      <!-- Session Start Controls -->
+      <div id="sessionControls" class="section">
+        <h2><span class="section-icon">▶️</span>Start Session</h2>
+        <div class="button-grid">
+          <button id="session15" class="btn-primary">
+            <span class="btn-time">15</span>
+            <span class="btn-unit">min</span>
+          </button>
+          <button id="session30" class="btn-primary">
+            <span class="btn-time">30</span>
+            <span class="btn-unit">min</span>
+          </button>
+          <button id="session45" class="btn-primary">
+            <span class="btn-time">45</span>
+            <span class="btn-unit">min</span>
+          </button>
+          <button id="session60" class="btn-primary">
+            <span class="btn-time">60</span>
+            <span class="btn-unit">min</span>
+          </button>
+        </div>
+        <div class="help-text">Choose your mindful entertainment time for this site.</div>
+      </div>
+      
+      <!-- Focus Mode Controls -->
+      <div id="focusControls" class="section">
+        <h2><span class="section-icon">🧠</span>Focus Mode</h2>
+        <div class="button-grid">
+          <button id="focus15" class="btn-focus">
+            <span class="btn-time">15</span>
+            <span class="btn-unit">min</span>
+          </button>
+          <button id="focus45" class="btn-focus">
+            <span class="btn-time">45</span>
+            <span class="btn-unit">min</span>
+          </button>
+          <button id="focus90" class="btn-focus wide">
+            <span class="btn-time">90</span>
+            <span class="btn-unit">min</span>
+          </button>
+        </div>
+        <div class="help-text">Create distraction-free time for deep work and focus.</div>
+      </div>
+      
+      <!-- Emergency Bypass -->
+      <div id="bypassControls" class="section emergency">
+        <div class="button-grid">
+          <button id="bypassBtn" class="btn-warning">
+            <span class="btn-icon">🚨</span>
+            Emergency Bypass (10m)
+          </button>
+        </div>
+        <div class="help-text">Temporary access for urgent needs. Use mindfully.</div>
+      </div>
+      
+      <!-- Settings Link -->
+      <div class="footer">
+        <a href="#" id="settingsLink" class="settings-link">
+          <span class="link-icon">⚙️</span>
+          Settings & Options
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <script src="dist/popup.js"></script>
+</body>
+</html>

@@ -1,1 +1,148 @@
-<!doctype html><html><body>Options</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intentional Entertainment - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 Intentional Entertainment</h1>
+      <p>Configure your mindful entertainment experience</p>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+      <div class="loading-spinner"></div>
+      <span>Loading settings...</span>
+    </div>
+    
+    <div class="current-state section">
+      <h2><span class="section-icon">📊</span>Current Status</h2>
+      <div id="currentStatus" class="status-display">Loading...</div>
+    </div>
+    
+    <div class="status" id="statusMessage"></div>
+    
+    <div class="settings-grid">
+      <div class="section">
+        <h2><span class="section-icon">🌐</span>Target Sites</h2>
+        <div class="form-group">
+          <label for="targetSites">Entertainment sites to manage:</label>
+          <textarea id="targetSites" placeholder="youtube.com&#10;twitter.com&#10;x.com&#10;instagram.com&#10;reddit.com" rows="6"></textarea>
+          <div class="help-text">Enter domain names without protocols (e.g., youtube.com, not https://youtube.com). These sites will show intentional session prompts during your evening window.</div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2><span class="section-icon">💼</span>Work Schedule</h2>
+        <div class="form-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="workScheduleEnabled">
+            <label for="workScheduleEnabled">Block entertainment during work hours</label>
+          </div>
+          <div class="help-text">When enabled, all target sites will be completely blocked during your work schedule.</div>
+        </div>
+        
+        <div class="form-group">
+          <label>Work days:</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay0" value="0">
+              <label for="workDay0">Sun</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay1" value="1">
+              <label for="workDay1">Mon</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay2" value="2">
+              <label for="workDay2">Tue</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay3" value="3">
+              <label for="workDay3">Wed</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay4" value="4">
+              <label for="workDay4">Thu</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay5" value="5">
+              <label for="workDay5">Fri</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="workDay6" value="6">
+              <label for="workDay6">Sat</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="schedule-grid">
+          <div class="form-group">
+            <label for="workStartHour">Work starts at:</label>
+            <input type="number" id="workStartHour" min="0" max="23" value="9">
+            <div class="help-text">24-hour format (e.g., 9 for 9:00 AM)</div>
+          </div>
+          <div class="form-group">
+            <label for="workEndHour">Work ends at:</label>
+            <input type="number" id="workEndHour" min="0" max="23" value="17">
+            <div class="help-text">24-hour format (e.g., 17 for 5:00 PM)</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2><span class="section-icon">🌅</span>Evening Window</h2>
+        <div class="form-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="eveningWindowEnabled">
+            <label for="eveningWindowEnabled">Restrict entertainment to evening hours</label>
+          </div>
+          <div class="help-text">When enabled, entertainment sessions can only be started during your specified evening window. When disabled, sessions can be started anytime outside work hours.</div>
+        </div>
+        
+        <div class="schedule-grid">
+          <div class="form-group">
+            <label for="eveningStartHour">Evening starts at:</label>
+            <input type="number" id="eveningStartHour" min="0" max="23" value="18">
+            <div class="help-text">24-hour format (e.g., 18 for 6:00 PM)</div>
+          </div>
+          <div class="form-group">
+            <label for="eveningEndHour">Evening ends at:</label>
+            <input type="number" id="eveningEndHour" min="0" max="23" value="23">
+            <div class="help-text">24-hour format (e.g., 23 for 11:00 PM)</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2><span class="section-icon">⏱️</span>Weekly Budget</h2>
+        <div class="form-group">
+          <label for="weeklyBudget">Total entertainment time per week:</label>
+          <input type="number" id="weeklyBudget" min="0" max="10080" value="420">
+          <div class="help-text">Set your weekly entertainment goal in minutes. Default is 420 minutes (7 hours). This budget resets every Monday and helps you maintain a healthy balance.</div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2><span class="section-icon">💾</span>Data Management</h2>
+        <div class="import-export">
+          <button id="exportBtn" class="btn-secondary">Export Settings</button>
+          <button id="importBtn" class="btn-secondary">Import Settings</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+        <div class="help-text">Export your settings as JSON for backup or import from a previous backup. Useful when switching devices or sharing configurations.</div>
+      </div>
+    </div>
+    
+    <div class="actions">
+      <button id="saveBtn" class="btn-primary">Save Settings</button>
+      <button id="resetBtn" class="btn-secondary">Reset to Defaults</button>
+    </div>
+  </div>
+  
+  <script src="dist/options.js"></script>
+</body>
+</html>
